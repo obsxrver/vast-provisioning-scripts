@@ -27,6 +27,7 @@ CUSTOM_NODE_REPOS=(
     "https://github.com/ClownsharkBatwing/RES4LYF"
     "https://github.com/obsxrver/ComfyUI-VideoAssetNavigationFix"
     "https://github.com/Larryvrh/ComfyUI-MiniMax-H3-Turbo"
+    "https://github.com/kijai/ComfyUI-MelBandRoFormer"
 )
 
 EXTRA_PIP_PACKAGES=(
@@ -61,6 +62,7 @@ H3_FLF2V_MODEL_DOWNLOAD=(
 
 H3_REF2V_MODEL_DOWNLOAD=(
     "${DIFFUSION_MODELS_DIR}|minimax_h3_ref2va_int8_convrot.safetensors|hf://Comfy-Org/MiniMax-H3/diffusion_models/minimax_h3_ref2va_int8_convrot.safetensors|MiniMax H3 Ref2VA Int8ConvRot model"
+    "${DIFFUSION_MODELS_DIR}|MelBandRoformer_fp32.safetensors|hf://Kijai/MelBandRoFormer_comfy/MelBandRoformer_fp32.safetensorsain/MelBandRoformer_fp32.safetensors|MelBandRoFormer FP32"
 )
 
 H3_SHARED_MODEL_DOWNLOADS=(
@@ -467,6 +469,7 @@ function provisioning_start() {
     wait_for_background_jobs
     print_download_summary
     provisioning_print_end
+    supervisorctl restart comfyui
 }
 
 if [[ "${BASH_SOURCE[0]}" == "$0" && ! -f /.noprovisioning ]]; then

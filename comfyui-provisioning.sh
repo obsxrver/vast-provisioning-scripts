@@ -62,7 +62,7 @@ H3_FLF2V_MODEL_DOWNLOAD=(
 
 H3_REF2V_MODEL_DOWNLOAD=(
     "${DIFFUSION_MODELS_DIR}|minimax_h3_ref2va_int8_convrot.safetensors|hf://Comfy-Org/MiniMax-H3/diffusion_models/minimax_h3_ref2va_int8_convrot.safetensors|MiniMax H3 Ref2VA Int8ConvRot model"
-    "${DIFFUSION_MODELS_DIR}|MelBandRoformer_fp32.safetensors|hf://Kijai/MelBandRoFormer_comfy/MelBandRoformer_fp32.safetensorsain/MelBandRoformer_fp32.safetensors|MelBandRoFormer FP32"
+    "${DIFFUSION_MODELS_DIR}|MelBandRoformer_fp32.safetensors|hf://Kijai/MelBandRoFormer_comfy/MelBandRoformer_fp32.safetensors|MelBandRoFormer FP32"
 )
 
 H3_SHARED_MODEL_DOWNLOADS=(

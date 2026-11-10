@@ -61,7 +61,7 @@ H3_FLF2V_MODEL_DOWNLOAD=(
 )
 
 H3_REF2V_MODEL_DOWNLOAD=(
-    "${DIFFUSION_MODELS_DIR}|fasth3_omniref_8step_pruned_int8_convrot.safetensors|hf://FastVideo/FastH3-Omni-Comfy/diffusion_models/fasth3_omniref_8step_pruned_int8_convrot.safetensors|Fast MiniMax H3 Omni2VA Int8ConvRot model"
+    "${DIFFUSION_MODELS_DIR}|minimax_h3_ref2va_int8_convrot.safetensors|hf://Comfy-Org/MiniMax-H3/diffusion_models/minimax_h3_ref2va_int8_convrot.safetensors|MiniMax H3 Ref2VA Int8ConvRot model"
     "${DIFFUSION_MODELS_DIR}|MelBandRoformer_fp32.safetensors|hf://Kijai/MelBandRoFormer_comfy/MelBandRoformer_fp32.safetensors|MelBandRoFormer FP32"
 )
 
@@ -466,6 +466,7 @@ function provisioning_start() {
     download_loras
     #install_sageattention
     install_extra_packages
+    uv pip install --upgrade torchaudio
     wait_for_background_jobs
     print_download_summary
     provisioning_print_end

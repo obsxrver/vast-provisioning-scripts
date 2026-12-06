@@ -3,6 +3,8 @@
 set -e
 
 WORKSPACE="${WORKSPACE:-/workspace}"
+# Use one CUDA wheel index for Torch and its compiled attention dependencies.
+TORCH_INDEX_URL="${TORCH_INDEX_URL:-https://download.pytorch.org/whl/cu132}"
 COMFYUI_DIR="${WORKSPACE}/ComfyUI"
 CUSTOM_NODES_DIR="${COMFYUI_DIR}/custom_nodes"
 CHECKPOINTS_DIR="${COMFYUI_DIR}/models/checkpoints"
@@ -347,6 +349,12 @@ function wait_for_background_jobs() {
     return "$failed"
 }
 
+function install_torch_packages() {
+    echo "Installing/upgrading Torch, xformers, and mslk from ${TORCH_INDEX_URL}..."
+    python3 -m pip install --upgrade torch torchvision torchaudio xformers mslk \
+        --index-url "${TORCH_INDEX_URL}"
+}
+
 function install_sageattention() {
     python3 -m pip uninstall -y torch torchvision torchaudio
 
@@ -364,7 +372,7 @@ function install_sageattention() {
     sudo apt-get update
     sudo apt-get install -y "${cuda_toolkit_package}"
 
-    python3 -m pip install torch torchvision torchaudio
+    install_torch_packages
 
     cd /
     git clone "https://github.com/thu-ml/SageAttention"
@@ -466,8 +474,8 @@ function provisioning_start() {
     download_loras
     #install_sageattention
     install_extra_packages
-    uv pip install --upgrade torchaudio
     wait_for_background_jobs
+    install_torch_packages
     print_download_summary
     provisioning_print_end
     supervisorctl restart comfyui
